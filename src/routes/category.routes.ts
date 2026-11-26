@@ -47,8 +47,9 @@ router.get('/:slug', async (req: Request, res: Response) => {
   const category = await Category.findOne({
     $or: [
       { slug },
-      ...(slug === 'skin-care' ? [{ slug: 'whitening-cream' }] : []),
-      ...(slug === 'whitening-cream' ? [{ slug: 'skin-care' }] : []),
+      ...(slug === 'skin-care' ? [{ slug: 'whitening-cream' }, { slug: 'skincare' }] : []),
+      ...(slug === 'whitening-cream' ? [{ slug: 'skin-care' }, { slug: 'skincare' }] : []),
+      ...(slug === 'skincare' ? [{ slug: 'skin-care' }, { slug: 'whitening-cream' }] : []),
     ],
     isActive: true,
   });

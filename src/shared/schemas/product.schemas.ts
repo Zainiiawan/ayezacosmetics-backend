@@ -24,6 +24,7 @@ const productVariantSchema = z.object({
 
 export const createProductSchema = z.object({
   name: z.string().min(1, 'Product name is required').max(200),
+  slug: z.string().max(160).optional(),
   description: z.string().min(10, 'Description must be at least 10 characters'),
   shortDescription: z.string().max(500).optional(),
   sku: z.string().min(1, 'SKU is required'),
@@ -55,7 +56,7 @@ export const createProductSchema = z.object({
     endDate: z.string().optional(),
   }).nullable().optional(),
   seo: z.object({
-    metaTitle: z.string().max(60).optional(),
+    metaTitle: z.string().max(70).optional(),
     metaDescription: z.string().max(160).optional(),
     metaKeywords: z.array(z.string()).optional(),
     canonicalUrl: z.string().url().optional(),
